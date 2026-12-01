@@ -290,6 +290,12 @@ def main(argv=None):
     """Run the ppastats command-line application."""
     parser = generate_parser()
     args = parser.parse_args(argv)
+    if args.release is None:
+        print(
+            "ppastats: warning: defaulting to legacy Ubuntu release 'trusty'; "
+            "pass --release to select a current series",
+            file=sys.stderr,
+        )
     releases = args.release or ["trusty"]
     archs = args.arch or ["amd64"]
     return 1 if get_stats(releases, archs, args.ppa, output_format=args.format) else 0

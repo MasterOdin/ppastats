@@ -34,8 +34,9 @@ Use the PPA identifier as `owner/name`. The `ppa:` prefix used by
 `add-apt-repository` is not part of this identifier. Release values may be
 Ubuntu series codenames or version numbers supported by Launchpad; repeat
 `--release` and `--arch` to query multiple values. For compatibility, the
-current defaults remain `trusty` and `amd64`; specifying a currently relevant
-Ubuntu release explicitly is recommended. The output format can be
+current defaults remain `trusty` and `amd64`; omitting `--release` emits a
+warning on standard error. Specifying a currently relevant Ubuntu release
+explicitly is recommended. The output format can be
 selected with `--format table`, `--format csv` or `--format json`; the default
 is the human-readable table.
 

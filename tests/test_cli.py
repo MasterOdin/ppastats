@@ -43,15 +43,31 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(args.ppa, [("ondrej", "php")])
 
     @mock.patch("ppastats.get_stats", return_value=0)
-    def test_main_applies_legacy_defaults(self, get_stats):
-        self.assertEqual(ppastats.main(["ondrej/php"]), 0)
+    def test_main_applies_legacy_defaults_with_warning(self, get_stats):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            self.assertEqual(ppastats.main(["ondrej/php"]), 0)
         get_stats.assert_called_once_with(
             ["trusty"], ["amd64"], [("ondrej", "php")], output_format="table"
+        )
+        self.assertIn("legacy Ubuntu release 'trusty'", errors.getvalue())
+
+    @mock.patch("ppastats.get_stats", return_value=0)
+    def test_explicit_release_does_not_emit_legacy_warning(self, get_stats):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            self.assertEqual(ppastats.main(["-r", "24.04", "ondrej/php"]), 0)
+        self.assertEqual(errors.getvalue(), "")
+        get_stats.assert_called_once_with(
+            ["24.04"], ["amd64"], [("ondrej", "php")], output_format="table"
         )
 
     @mock.patch("ppastats.get_stats", return_value=2)
     def test_main_returns_nonzero_when_queries_fail(self, get_stats):
-        self.assertEqual(ppastats.main(["ondrej/php"]), 1)
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            self.assertEqual(ppastats.main(["-r", "24.04", "ondrej/php"]), 1)
+        self.assertEqual(errors.getvalue(), "")
 
     def test_multiple_releases_architectures_and_ppas(self):
         args = ppastats.generate_parser().parse_args(
