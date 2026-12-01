@@ -54,9 +54,10 @@ field empty, and table output shows `?`.
 
 ## Publishing
 
-Pushing a Git tag triggers a publish job in `.github/workflows/ci.yml` after
-the full Python 3.11–3.15 test matrix succeeds. That job builds the source
-distribution and wheel and publishes them to PyPI using
+Pushing a Git tag triggers release jobs in `.github/workflows/ci.yml` after
+the full Python 3.11–3.15 test matrix succeeds. A build job creates and uploads
+the source distribution and wheel; a separate OIDC-only job downloads those
+artifacts and publishes them to PyPI using
 Trusted Publishing (GitHub OIDC). Before the first release, a PyPI project
 owner must configure a trusted publisher for GitHub owner `MasterOdin`,
 repository `ppastats`, workflow `ci.yml`, and environment `pypi` in the

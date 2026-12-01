@@ -32,16 +32,10 @@ jobs:
       - name: Build source and wheel distributions
         run: python -m build
 
-  publish:
+  build-release:
     needs: test
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') && github.repository == 'MasterOdin/ppastats'
     runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/project/ppastats/
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -51,5 +45,31 @@ jobs:
         run: |
           python -m pip install --upgrade pip build
           python -m build
+      - name: Upload distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [test, build-release]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') && github.repository == 'MasterOdin/ppastats'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/ppastats/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: python-package-distributions
+          path: dist/
       - name: Publish distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
