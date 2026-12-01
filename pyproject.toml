@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppastats"
+dynamic = ["version"]
+description = "View download statistics for Ubuntu Personal Package Archives (PPAs)"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "Unlicense"
+authors = [{ name = "Matthew Peveler" }]
+dependencies = ["launchpadlib>=2.1.0"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/MasterOdin/ppastats"
+Repository = "https://github.com/MasterOdin/ppastats"
+
+[project.scripts]
+ppastats = "ppastats:main"
+
+[tool.setuptools]
+py-modules = ["ppastats"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ppastats.__VERSION__" }
