@@ -53,8 +53,9 @@ field empty, and table output shows `?`.
 
 ## Publishing
 
-Pushing a Git tag triggers `.github/workflows/publish.yml`, which builds the
-source distribution and wheel and publishes them to PyPI using
+Pushing a Git tag triggers `.github/workflows/publish.yml`, which runs lint,
+tests and coverage checks before building the source distribution and wheel
+and publishing them to PyPI using
 Trusted Publishing (GitHub OIDC). Before the first release, a PyPI project
 owner must configure a trusted publisher for GitHub owner `MasterOdin`,
 repository `ppastats`, workflow `publish.yml`, and environment `pypi` in the
