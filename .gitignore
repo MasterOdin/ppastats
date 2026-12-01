@@ -5,3 +5,7 @@
 build/
 dist/
 scripts/
+.coverage
+.coverage.*
+.pytest_cache/
+.ruff_cache/
