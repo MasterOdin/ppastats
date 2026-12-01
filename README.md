@@ -50,3 +50,12 @@ JSON output is an array of records with the fields `ppa`, `release`,
 `architecture`, `package`, `version` and `downloads`. If Launchpad cannot
 provide a download count for a package, JSON contains `null`, CSV leaves the
 field empty, and table output shows `?`.
+
+## Publishing
+
+Pushing a Git tag triggers `.github/workflows/publish.yml`, which builds the
+source distribution and wheel and publishes them to PyPI using
+Trusted Publishing (GitHub OIDC). Before the first release, a PyPI project
+owner must configure a trusted publisher for GitHub owner `MasterOdin`,
+repository `ppastats`, workflow `publish.yml`, and environment `pypi` in the
+project's PyPI publishing settings. No long-lived PyPI API token is required.
